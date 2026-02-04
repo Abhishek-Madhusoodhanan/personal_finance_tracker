@@ -1,0 +1,377 @@
+/* General Body and Container Styling */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background: linear-gradient(to right, #f5f7fa, #c3cfe2);
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  animation: fadeInBody 1s ease-in;
+}
+
+@keyframes fadeInBody {
+  0% {opacity: 0;}
+  100% {opacity: 1;}
+}
+
+.container {
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 900px;
+  box-sizing: border-box;
+  max-height: 95vh;
+  overflow-y: auto;
+  animation: fadeInContainer 1s ease-in;
+}
+
+@keyframes fadeInContainer {
+  0% {transform: translateY(-20px); opacity: 0;}
+  100% {transform: translateY(0); opacity: 1;}
+}
+
+/* Titles */
+.title {
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 2.5em;
+  font-weight: 700;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+h2 {
+  color: #34495e;
+  margin-top: 30px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #ecf0f1;
+  padding-bottom: 10px;
+  font-size: 1.8em;
+  font-weight: 600;
+}
+
+/* Form Section */
+.form-section {
+  margin-bottom: 30px;
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #555;
+  font-size: 1.1em;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #dcdcdc;
+  border-radius: 12px;
+  font-size: 1em;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+  background-color: #f9f9f9;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+  padding-left: 40px;  /* space for left icon (➕) */
+  padding-right: 40px; /* space for right icon (🎤) */
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 10px rgba(0, 123, 255, 0.2);
+  outline: none;
+  background-color: #fff;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Textarea wrapper for icons */
+.textarea-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* Icons inside textarea */
+.textarea-icons {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10px;
+  pointer-events: none; /* allow typing in textarea */
+}
+
+.textarea-icons span {
+  pointer-events: all; /* make icons clickable */
+  cursor: pointer;
+  font-size: 20px;
+  user-select: none;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.textarea-icons span:hover {
+  transform: scale(1.2);
+  color: #007bff;
+}
+
+input[type="file"] {
+  display: block;
+  margin-top: 8px;
+  padding: 5px 0;
+}
+
+.file-info {
+  font-size: 0.9em;
+  color: #666;
+  margin-top: 5px;
+}
+
+/* Button Group */
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1.05em;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  flex-grow: 1;
+  min-width: 150px;
+  color: #fff;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.btn:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+  opacity: 0.7;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Button Colors */
+.btn-blue {
+  background: linear-gradient(135deg, #007bff, #00a8ff);
+}
+.btn-green {
+  background: linear-gradient(135deg, #28a745, #71dd8a);
+}
+.btn-indigo {
+  background: linear-gradient(135deg, #6610f2, #9b5de5);
+}
+.btn-gray {
+  background: linear-gradient(135deg, #6c757d, #a0a5ab);
+}
+
+/* Status Messages */
+.loading {
+  text-align: center;
+  margin: 20px 0;
+  color: #007bff;
+  font-weight: 500;
+  font-size: 1.1em;
+}
+
+.error {
+  text-align: center;
+  margin: 20px 0;
+  color: #dc3545;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  padding: 10px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+/* QA Section */
+.qa-section {
+  margin-top: 40px;
+}
+
+.qa-list {
+  display: grid;
+  gap: 20px;
+}
+
+.qa-item {
+  background-color: #fefefe;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+}
+
+.qa-item:hover {
+  transform: translateY(-3px);
+}
+
+.qa-item p {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 1.1em;
+  color: #34495e;
+}
+
+.qa-item textarea {
+  background-color: #f9f9f9;
+  border: 1px solid #ccc;
+  min-height: 80px;
+  border-radius: 10px;
+}
+
+/* Summary Section */
+.summary-section {
+  margin-top: 40px;
+}
+
+.summary-box {
+  background-color: #fefefe;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.summary-box pre {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-family: inherit;
+  font-size: 1.1em;
+  color: #333;
+  margin: 0;
+}
+
+/* PDF Download */
+.pdf-download {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.pdf-download a {
+  display: inline-block;
+  background: linear-gradient(135deg, #17a2b8, #4fc3f7);
+  color: white;
+  padding: 12px 25px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 1.1em;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.pdf-download a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Footer */
+.footer {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid #ecf0f1;
+  color: #7f8c8d;
+  font-size: 0.9em;
+  text-align: center;
+}
+
+.footer ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+  text-align: left;
+  display: inline-block;
+}
+
+.footer li {
+  margin-bottom: 5px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .container {
+    padding: 25px;
+  }
+
+  .title {
+    font-size: 2em;
+    margin-bottom: 30px;
+  }
+
+  h2 {
+    font-size: 1.5em;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 15px;
+    border-radius: 12px;
+  }
+
+  .title {
+    font-size: 1.8em;
+    margin-bottom: 25px;
+  }
+
+  h2 {
+    font-size: 1.3em;
+  }
+
+  .form-group label {
+    font-size: 1em;
+  }
+
+  input[type="text"],
+  textarea,
+  .btn,
+  .pdf-download a {
+    padding: 10px 15px;
+    font-size: 0.95em;
+  }
+
+  .qa-item,
+  .summary-box {
+    padding: 15px;
+  }
+}
